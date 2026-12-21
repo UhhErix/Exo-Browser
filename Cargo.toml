@@ -1,0 +1,89 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+# Exo's Rune: newest upstream dev plus Exo's commits (UhhErix/rune exo-sync-1219).
+rune = { version = "=0.0.1", git = "https://github.com/UhhErix/rune", rev = "abf6bb60400ade708c0f602bc79dec5f8bd711f8", default-features = false }
+rune-kit = { version = "=0.0.1", git = "https://github.com/UhhErix/rune", rev = "abf6bb60400ade708c0f602bc79dec5f8bd711f8", default-features = false }
+raw-window-handle = "0.6"
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+ureq = "3.6"
+zeroize = "1.9"
+
+[profile.dev]
+debug = "line-tables-only"
+codegen-units = 32
+
+[profile.dev.package."*"]
+debug = false
+codegen-units = 16
+
+# Small & I-cache tight by default; full opt-level=3 only on inner-loop render, codec, and adblock crates.
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[profile.release.package.rune-deflate]
+opt-level = 3
+[profile.release.package.rune-gpu]
+opt-level = 3
+[profile.release.package.rune-image]
+opt-level = 3
+[profile.release.package.rune-layout]
+opt-level = 3
+[profile.release.package.rune-alloc]
+opt-level = 3
+[profile.release.package.rune-core]
+opt-level = 3
+[profile.release.package.rune-el]
+opt-level = 3
+[profile.release.package.rune-kit]
+opt-level = 3
+[profile.release.package.rune-kit-core]
+opt-level = 3
+[profile.release.package.rune-motion]
+opt-level = 3
+[profile.release.package.rune-paint]
+opt-level = 3
+[profile.release.package.rune-render-core]
+opt-level = 3
+[profile.release.package.rune-render-fx]
+opt-level = 3
+[profile.release.package.rune-runtime]
+opt-level = 3
+[profile.release.package.rune-runtime-paint]
+opt-level = 3
+[profile.release.package.rune-shape]
+opt-level = 3
+[profile.release.package.rune-text]
+opt-level = 3
+[profile.release.package.rune-text-raster]
+opt-level = 3
+[profile.release.package.rune-vector]
+opt-level = 3
+[profile.release.package.png]
+opt-level = 3
+[profile.release.package.fdeflate]
+opt-level = 3
+[profile.release.package.miniz_oxide]
+opt-level = 3
+[profile.release.package.adblock]
+opt-level = 3
+[profile.release.package.exo-kit]
+opt-level = 3
+[profile.release.package.exo-shield]
+opt-level = 3
+[profile.release.package.exo-browser]
+opt-level = 3

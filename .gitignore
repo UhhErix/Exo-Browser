@@ -1,0 +1,10 @@
+/target/
+/.cargo-target/
+/_reference/
+/.lanes/
+/tools/node_modules/
+*.pdb
+/.lanes-build.log
+/.cargo-target-light/
+/out/
+/artifacts/

@@ -1,0 +1,11 @@
+[package]
+name = "exo-url"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+url = "2.5"
+
+[dev-dependencies]
+proptest = "1"

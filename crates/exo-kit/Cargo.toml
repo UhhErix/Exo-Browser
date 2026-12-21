@@ -1,0 +1,24 @@
+[package]
+name = "exo-kit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["launcher-widgets"]
+launcher-widgets = []
+test-support = []
+
+[dependencies]
+bytemuck = { version = "1.25", features = ["derive"] }
+# What the kit itself uses (an app may build Rune with default-features = false): PNG decoding,
+# the WGSL compiler for its glass shader, the backdrop blur behind its glass, and native surfaces
+# so the glass compositor can see video placed under the UI.
+rune = { workspace = true, features = ["png", "wgsl-compiler", "layer-effects", "native-surface"] }
+rune-kit.workspace = true
+
+[dev-dependencies]
+proptest = "1"
+# Motion gates and the accessibility tree as JSON in the kit's own tests.
+rune = { workspace = true, features = ["devtools", "accessibility"] }
+serde_json.workspace = true

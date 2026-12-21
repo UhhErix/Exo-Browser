@@ -1,0 +1,294 @@
+# Exo icon motion v1. Geometry is the 20-unit icon grid; stroke 1.75 at 20px, 1.5 at 16px.
+# Defaults: easing cubic-bezier(0.2, 0, 0, 1) (ease-out, no overshoot), enters 120-240ms, exits 100-140ms.
+# Every animation has a static end state = an icon in the set. Under reduced motion, use 'reduced'.
+# Morph pairs share the same command list and point count.
+defaults:
+  easing: [0.2, 0, 0, 1]
+  enter_ms: 200
+  exit_ms: 120
+  reduced_motion: respect the OS setting (Windows: Animation effects off); never loop
+animations:
+  - id: play-pause
+    label: "Play ↔ Pause"
+    icons: [play, pause]
+    kind: "morph"
+    duration_ms: 200
+    easing: "default"
+    repeat: "once per state change"
+    reduced_motion: "swap to the end state instantly"
+    note: "two closed subpaths through the corners of play and pause: the triangle collapses into the left bar, the right bar grows out of the tip; the first and last frame are the static play and pause icons"
+    parts:
+      - { part: "glyph", attr: "d", from: "M6 3.5L16.5 10L6 16.5ZM16.5 10L16.5 10L16.5 10Z", to: "M7 4L7 10L7 16ZM13 4L13 10L13 16Z" }
+  - id: mic
+    label: "Mic ↔ Mic off"
+    icons: [mic, mic-off]
+    kind: "draw"
+    duration_ms: 200
+    back_ms: 140
+    easing: "default"
+    repeat: "once per state change"
+    reduced_motion: "swap to mic-off instantly"
+    note: "the static -off icon is the end state"
+    parts:
+      - { part: "slash M3.75 3.75L16.25 16.25", attr: "stroke-dashoffset (pathLength 1)", from: 1, to: 0 }
+      - { part: "knockout: along the upper-right side of the slash only, 3.25 from its centre line, erases the base under it (mask/clear blend)", attr: "stroke-dashoffset", from: 1, to: 0 }
+  - id: eye
+    label: "Eye ↔ Eye off"
+    icons: [eye, eye-off]
+    kind: "fade"
+    duration_ms: 160
+    easing: "default"
+    repeat: "once per state change"
+    reduced_motion: "swap to eye-off instantly"
+    note: "eye-off is a closed lid with lashes; the two icons cross-fade and each ends static"
+    parts:
+      - { part: "eye", attr: "opacity", from: 1, to: 0, ms: 100 }
+      - { part: "eye-off", attr: "opacity", from: 0, to: 1, ms: 160 }
+  - id: volume
+    label: "Volume levels"
+    icons: [volume-none, volume-low, volume-high]
+    kind: "fade"
+    duration_ms: 160
+    easing: "default"
+    repeat: "once per level change; waves leave in reverse order, 100ms"
+    reduced_motion: "show the level icon directly"
+    note: "speaker never moves, so level changes do not shift the glyph"
+    parts:
+      - { part: "wave 1 (r3.5)", attr: "opacity", from: 0, to: 1, delay_ms: 0 }
+      - { part: "wave 2 (r7.4)", attr: "opacity", from: 0, to: 1, delay_ms: 80 }
+  - id: mute
+    label: "Volume ↔ Mute"
+    icons: [volume-high, volume-mute]
+    kind: "fade + draw"
+    duration_ms: 240
+    easing: "default"
+    repeat: "once per state change"
+    reduced_motion: "swap icons"
+    parts:
+      - { part: "waves", attr: "opacity", from: 1, to: 0, ms: 100 }
+      - { part: "X stroke 1", attr: "stroke-dashoffset", from: 1, to: 0, ms: 180 }
+      - { part: "X stroke 2", attr: "stroke-dashoffset", from: 1, to: 0, ms: 180, delay_ms: 60 }
+  - id: heart
+    label: "Heart → filled"
+    icons: [heart, heart-fill]
+    kind: "fill"
+    duration_ms: 200
+    easing: "default"
+    repeat: "once on toggle on; off = fill-opacity 1->0 in 120ms, no scale"
+    reduced_motion: "swap outline/fill icons"
+    parts:
+      - { part: "outline path (same path as the -fill silhouette)", attr: "fill-opacity", from: 0, to: 1, ms: 160 }
+      - { part: "whole glyph, origin centre", attr: "scale", from: 0.88, to: 1, ms: 200, note: "starts from the pressed size, settles at 1, never overshoots" }
+  - id: star
+    label: "Star → filled"
+    icons: [star, star-fill]
+    kind: "fill"
+    duration_ms: 200
+    easing: "default"
+    repeat: "once on toggle on; off = fill-opacity 1->0 in 120ms, no scale"
+    reduced_motion: "swap outline/fill icons"
+    parts:
+      - { part: "outline path (same path as the -fill silhouette)", attr: "fill-opacity", from: 0, to: 1, ms: 160 }
+      - { part: "whole glyph, origin centre", attr: "scale", from: 0.88, to: 1, ms: 200, note: "starts from the pressed size, settles at 1, never overshoots" }
+  - id: bookmark
+    label: "Bookmark → filled"
+    icons: [bookmark, bookmark-fill]
+    kind: "fill"
+    duration_ms: 200
+    easing: "default"
+    repeat: "once on toggle on; off = fill-opacity 1->0 in 120ms, no scale"
+    reduced_motion: "swap outline/fill icons"
+    parts:
+      - { part: "outline path (same path as the -fill silhouette)", attr: "fill-opacity", from: 0, to: 1, ms: 160 }
+      - { part: "whole glyph", attr: "translateY", from: -1.5, to: 0, ms: 200 }
+  - id: check
+    label: "Check draws in"
+    icons: [check]
+    kind: "draw"
+    duration_ms: 220
+    easing: "default"
+    repeat: "once"
+    reduced_motion: "show the check"
+    parts:
+      - { part: "check M4 10L8 14L16 6", attr: "stroke-dashoffset (pathLength 1)", from: 1, to: 0 }
+  - id: download
+    label: "Download (looping while downloading)"
+    icons: [download]
+    kind: "transform loop"
+    duration_ms: 1200
+    drop_ms: 240
+    easing: "default"
+    repeat: "loop only while a download is active; finish the current cycle, then rest at the static icon"
+    reduced_motion: "static icon; progress is shown by the bar"
+    parts:
+      - { part: "arrow (shaft + head)", attr: "translateY + opacity", keys: [[0, -5, 0], [0.2, 0, 1], [0.75, 0, 1], [1, 2, 0]] }
+  - id: upload
+    label: "Upload (looping while uploading)"
+    icons: [upload]
+    kind: "transform loop"
+    duration_ms: 1200
+    easing: "default"
+    repeat: "loop only while uploading"
+    reduced_motion: "static icon"
+    parts:
+      - { part: "arrow", attr: "translateY + opacity", keys: [[0, 3, 0], [0.2, 0, 1], [0.75, 0, 1], [1, -4, 0]] }
+  - id: refresh
+    label: "Refresh (one turn per action)"
+    icons: [refresh]
+    kind: "rotate"
+    duration_ms: 240
+    easing: "default"
+    repeat: "once per click"
+    reduced_motion: "no motion; the result appears"
+    parts:
+      - { part: "whole glyph, origin 10,10", attr: "rotate", from: 0, to: 360 }
+  - id: sync
+    label: "Sync (continuous while busy)"
+    icons: [sync]
+    kind: "rotate loop"
+    duration_ms: 1200
+    easing: "linear"
+    repeat: "loop while busy; on finish ease out to the next 180 degree stop (the glyph is 2-fold symmetric) in 240ms"
+    reduced_motion: "static icon + text status"
+    parts:
+      - { part: "whole glyph", attr: "rotate", from: 0, to: 360 }
+  - id: spinner
+    label: "Spinner (busy, inside buttons)"
+    icons: [spinner]
+    kind: "rotate loop"
+    duration_ms: 800
+    easing: "linear"
+    repeat: "loop while busy; fade out 100ms when done"
+    reduced_motion: "arc static at 60% opacity, opacity pulse 1.6s is not used either"
+    parts:
+      - { part: "270 degree arc", attr: "rotate", from: 0, to: 360 }
+  - id: bolt
+    label: "Auto tune running"
+    icons: [bolt]
+    kind: "opacity loop"
+    duration_ms: 1600
+    easing: "ease-in-out"
+    repeat: "loop while Auto tune runs"
+    reduced_motion: "static icon"
+    parts:
+      - { part: "stroke", attr: "opacity", keys: [[0, 1], [0.5, 0.45], [1, 1]] }
+  - id: equalizer
+    label: "Now playing (looping while playing)"
+    icons: [equalizer]
+    kind: "morph loop"
+    duration_ms: 900
+    easing: "ease-in-out, alternate"
+    repeat: "loop while playing; when paused bars settle to the static icon in 200ms"
+    reduced_motion: "static equalizer icon"
+    parts:
+      - { part: "bar 1", attr: "top end y (d)", from: "M5 10L5 16", to: "M5 6L5 16", phase_ms: 0 }
+      - { part: "bar 2", attr: "top end y (d)", from: "M10 4L10 16", to: "M10 9L10 16", phase_ms: 150 }
+      - { part: "bar 3", attr: "top end y (d)", from: "M15 8L15 16", to: "M15 12L15 16", phase_ms: 300 }
+  - id: bell
+    label: "Bell (one swing on a new notification)"
+    icons: [bell]
+    kind: "rotate"
+    duration_ms: 240
+    easing: "default"
+    repeat: "once per new notification, at most once every 2 s"
+    reduced_motion: "no motion; unread dot only"
+    parts:
+      - { part: "whole bell, origin 10,3 (top of the dome)", attr: "rotate", keys: [[0, 0], [0.375, 12], [1, 0]] }
+  - id: record
+    label: "Recording (dot breathes)"
+    icons: [record]
+    kind: "opacity loop"
+    duration_ms: 1600
+    easing: "ease-in-out"
+    repeat: "loop while recording"
+    reduced_motion: "static dot"
+    parts:
+      - { part: "centre dot", attr: "opacity", keys: [[0, 1], [0.5, 0.45], [1, 1]] }
+  - id: chevron
+    label: "Expand ↔ collapse"
+    icons: [chevron-down, chevron-up]
+    kind: "rotate"
+    duration_ms: 160
+    back_ms: 120
+    easing: "default"
+    repeat: "once per toggle"
+    reduced_motion: "swap chevron-down / chevron-up"
+    parts:
+      - { part: "chevron, origin 10,10", attr: "rotate", from: 0, to: -180 }
+  - id: menu
+    label: "Menu ↔ close"
+    icons: [menu, close]
+    kind: "morph"
+    duration_ms: 200
+    easing: "default"
+    repeat: "once per state change"
+    reduced_motion: "swap icons"
+    parts:
+      - { part: "line 1", attr: "d", from: "M3 5L17 5", to: "M5 5L15 15" }
+      - { part: "line 2", attr: "d + opacity", from: "M3 10L17 10", to: "M10 10L10 10", opacity: [1, 0], ms: 120 }
+      - { part: "line 3", attr: "d", from: "M3 15L17 15", to: "M5 15L15 5" }
+  - id: lock
+    label: "Lock ↔ unlock"
+    icons: [lock, unlock]
+    kind: "morph"
+    duration_ms: 200
+    easing: "default"
+    repeat: "once per state change"
+    reduced_motion: "swap icons"
+    parts:
+      - { part: "shackle", attr: "d", from: "M7 9L7 6A3 3 0 0 1 13 6L13 9", to: "M7 9L7 6A3 3 0 0 1 12.84 5.04L12.84 5.04", note: "right leg retracts up into the arc end; arc radius and flags unchanged" }
+  - id: pin
+    label: "Pin ↔ pinned"
+    icons: [pin, pin-fill]
+    kind: "rotate + fill"
+    duration_ms: 200
+    easing: "default"
+    repeat: "once per toggle (unpinned rests tilted 30 degrees, outline)"
+    reduced_motion: "swap pin / pin-fill"
+    parts:
+      - { part: "whole pin, origin at the needle tip 10,17.5", attr: "rotate", from: 30, to: 0 }
+      - { part: "pin body", attr: "fill-opacity", from: 0, to: 1, ms: 160 }
+  - id: send
+    label: "Send (arrow leaves)"
+    icons: [send]
+    kind: "transform"
+    duration_ms: 380
+    easing: "default"
+    repeat: "once per message sent"
+    reduced_motion: "no motion"
+    note: "leave 200ms ease-out, re-enter 180ms ease-out"
+    parts:
+      - { part: "dart", attr: "translateX + opacity", keys: [[0, 0, 1], [200, 7, 0], [201, -5, 0], [380, 0, 1]], keys_unit: "ms, px at 20px, opacity" }
+  - id: live
+    label: "Live (pulse)"
+    icons: [live]
+    kind: "opacity loop"
+    duration_ms: 1600
+    easing: "default"
+    repeat: "loop while live"
+    reduced_motion: "static icon"
+    parts:
+      - { part: "both arcs (dot stays solid)", attr: "opacity", keys: [[0, 1], [0.5, 0.45], [1, 1]] }
+  - id: wifi
+    label: "Wi-Fi strength steps"
+    icons: [wifi]
+    kind: "opacity steps"
+    duration_ms: 160
+    easing: "default"
+    repeat: "once per level change (levels: dot, +arc 1, +arc 2)"
+    reduced_motion: "set opacities directly"
+    note: "inactive arcs stay visible at 25% so the glyph keeps its size"
+    parts:
+      - { part: "arc 1", attr: "opacity", off: 0.25, on: 1 }
+      - { part: "arc 2", attr: "opacity", off: 0.25, on: 1 }
+  - id: battery
+    label: "Battery charging"
+    icons: [battery-low, battery-full]
+    kind: "morph loop"
+    duration_ms: 1600
+    easing: "default"
+    repeat: "loop while charging, starting from the real level"
+    reduced_motion: "battery icon for the real level"
+    parts:
+      - { part: "level cell", attr: "d", from: "M6 8.5H8V11.5H6Z", to: "M6 8.5H12V11.5H6Z" }
+      - { part: "level cell", attr: "opacity at cycle end", from: 1, to: 0 }

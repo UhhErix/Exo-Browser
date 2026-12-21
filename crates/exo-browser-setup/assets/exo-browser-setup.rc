@@ -1,0 +1,30 @@
+#include <winver.h>
+
+1 ICON "../../exo-browser/assets/exo-browser.ico"
+1 24 "exo-browser-setup.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     EXO_VERSION_COMMA
+PRODUCTVERSION  EXO_VERSION_COMMA
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Exo"
+      VALUE "FileDescription", "Exo Browser Setup"
+      VALUE "FileVersion", EXO_VERSION_TEXT
+      VALUE "InternalName", "ExoSetup"
+      VALUE "OriginalFilename", "ExoSetup.exe"
+      VALUE "ProductName", EXO_PRODUCT_NAME
+      VALUE "ProductVersion", EXO_VERSION_TEXT
+      VALUE "LegalCopyright", "Copyright (c) 2026 Erix (UhhErix)"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

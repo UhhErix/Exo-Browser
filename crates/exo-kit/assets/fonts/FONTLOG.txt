@@ -1,0 +1,110 @@
+FONTLOG for Exo Launcher Sans and Exo Launcher Mono
+===================================================
+
+This file records the changes made to the Font Software, as the SIL Open Font
+License 1.1 asks. The fonts are released under that license; see OFL.txt.
+
+Basic information
+-----------------
+Exo Launcher Sans and Exo Launcher Mono are Modified Versions of Katagami Sans
+and Katagami Mono 1.910 by The Katagami Project Authors
+(https://github.com/Kevin-Liu-01/Katagami), which are themselves derived from
+Inter by The Inter Project Authors (https://github.com/rsms/inter). They were
+made for the interface of Exo Launcher. They are not drawn from scratch: every
+letterform is the source design, with the changes listed below.
+
+Files
+-----
+ExoLauncherSans-Variable.ttf          from KatagamiSans-Variable.ttf          wght 100-900
+ExoLauncherSans-Italic-Variable.ttf   from KatagamiSans-Italic-Variable.ttf   wght 100-900
+ExoLauncherMono-Variable.ttf          from KatagamiMono-Variable.ttf          wght 100-700
+ExoLauncherMono-Italic-Variable.ttf   from KatagamiMono-Italic-Variable.ttf   wght 100-700
+
+The fonts are built by build.py (fontTools) from the unmodified source files.
+
+ChangeLog
+---------
+7 December 2026 (Exo) Exo Launcher Sans / Exo Launcher Mono version 1.000
+
+Outline changes (all four files; every master of the weight axis edited with
+the same linear map, so point counts and order stay compatible):
+
+- One dot shape for the whole face. The source mixes sharp square dots
+  (period, small-cap and case colons, some combining dots) with round dots
+  (i, j, colon, dieresis, exclamation and question marks, division sign).
+  Every detached dot contour is now a superelliptical "squircle": on-curve
+  points at the middle of each side, off-curve points 70% of the way to the
+  corner (a circle is 41%, the source's round dots 53%, a square 100%).
+  Each dot is scaled about its own centre so it keeps the area it had.
+  Sharp dots went from 4 to 12 points per contour; round dots keep 12.
+  Sans: 59 glyphs with edited contours per file. Mono: 454 (upright) and
+  456 (italic), which includes the 255 Braille patterns.
+- period, uni0307 (and uni0308 in the italics) were sharp squares that had a
+  round twin (period.ss07, uni0307.ss07, uni0308.ss07). They now carry
+  the outline of that twin, so the full stop, colon, ellipsis and i-dot draw
+  exactly the same dot at every weight.
+- Left side bearings in hmtx recalculated for the glyphs whose outline box
+  changed.
+
+Default glyph changes, Sans and Sans Italic only (no new drawing: alternates
+that the source already contained were promoted; outlines, metrics and
+kerning are the source's own):
+
+- Tabular figures are the default. The glyph pairs zero..nine / *.tf,
+  three.1, zero.slash, one.ss01, four.ss01, six.ss01, nine.ss01 and their
+  .tf forms exchanged roles. Proportional figures are reached with `pnum`.
+  `tnum` still switches punctuation and operators to their tabular forms.
+  The default 1 is therefore the source's tabular 1 with flag and base
+  (`cv15` gives the simplified one).
+- The serifless capital I (source cv08, 34 glyph pairs including accented,
+  Greek and Cyrillic forms) is the default. `cv08` now gives the serifed I and
+  its label reads "Upper-case i with serif".
+- How: cmap now points at the promoted glyphs. Every GSUB rule that took the
+  old default as input (single, alternate, ligature and contextual lookups:
+  frac, sups, subs, small caps, circled and squared forms, ccmp, calt...)
+  also takes the promoted glyph. The cv08 and salt entries for I are
+  reversed. Last, the two glyph names of each pair were exchanged so the
+  default glyph carries the plain name (zero, I) and the old default the
+  suffixed one (zero.tf, I.1). GPOS, GDEF and HVAR data are untouched.
+- Known limits: the small-cap I (i.sc) and the circled / squared I keep the
+  serifed design, because the source has no serifless form of them.
+
+Features:
+
+- `ss07` ("Round punctuation") removed. After the dot unification it would
+  swap between identical shapes. Its lookup and the .ss07 glyphs remain.
+- Everything else is unchanged: `zero` (slashed zero), `ss01`-`ss06`, `ss08`,
+  `cv01`-`cv16`, `case`, `frac`, small caps, kerning.
+
+Metrics:
+
+- hhea and OS/2 typo metrics kept at ascender 1984, descender -494, line gap
+  0 (2048 units per em). With cap height 1490 the capitals are centred in the
+  line box exactly: (1984 - 494) / 2 = 745 = 1490 / 2.
+- OS/2 usWinAscent / usWinDescent changed from 3210 / 2808 (Sans) and
+  2285 / 691 (Mono) to 1984 / 494 so all three metric sets agree. Tall glyphs
+  of the non-Latin scripts can clip in renderers that clip to the win box.
+
+Naming and metadata:
+
+- Family names "Exo Launcher Sans" and "Exo Launcher Mono"; PostScript names
+  ExoLauncherSans-* and ExoLauncherMono-*, including the named instances.
+- Version 1.000, vendor ID "EXO ", manufacturer "Exo".
+- Copyright: the source notice kept in full, "Portions (c) 2026 Exo." added.
+- Designer credit and description acknowledge the source. Vendor URL removed.
+
+Not changed: glyph set and Unicode coverage, kerning, the weight axis, avar,
+STAT, all letterforms other than dots.
+
+Acknowledgements
+----------------
+N: The Katagami Project Authors (Kevin Liu)
+W: https://github.com/Kevin-Liu-01/Katagami
+D: Designer of Katagami Sans and Katagami Mono
+
+N: The Inter Project Authors (Rasmus Andersson)
+W: https://github.com/rsms/inter
+D: Designer of Inter, from which Katagami is derived
+
+N: Exo
+D: Modifications listed above

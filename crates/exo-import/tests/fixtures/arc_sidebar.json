@@ -1,0 +1,193 @@
+{
+  "sidebar": {
+    "containers": [
+      {
+        "global": {
+          "version": 1
+        }
+      },
+      {
+        "spaces": [
+          "space-work",
+          {
+            "id": "space-work",
+            "title": "Work",
+            "customInfo": {
+              "windowTheme": {
+                "background": "#FF3366",
+                "primary": "#1A1A1A"
+              }
+            },
+            "containerIDs": ["pinned", "pinned-work", "unpinned", "unpinned-work"]
+          },
+          "space-play",
+          {
+            "id": "space-play",
+            "title": "Play",
+            "customInfo": {},
+            "containerIDs": ["pinned", "pinned-play", "unpinned", "unpinned-play"]
+          }
+        ],
+        "items": [
+          "space-work",
+          {
+            "id": "space-work",
+            "data": { "itemContainer": { "containerType": { "space": {} } } },
+            "childrenIds": ["pinned-work", "unpinned-work"]
+          },
+          "pinned-work",
+          {
+            "id": "pinned-work",
+            "parentID": "space-work",
+            "data": { "itemContainer": { "containerType": { "pinned": {} } } },
+            "childrenIds": ["link-docs", "folder-dev"]
+          },
+          "unpinned-work",
+          {
+            "id": "unpinned-work",
+            "parentID": "space-work",
+            "data": { "itemContainer": { "containerType": { "unpinned": {} } } },
+            "childrenIds": ["link-unpinned"]
+          },
+          "link-docs",
+          {
+            "id": "link-docs",
+            "parentID": "pinned-work",
+            "title": "Docs",
+            "data": {
+              "tab": {
+                "savedURL": "https://docs.example.com/",
+                "savedTitle": "Docs saved"
+              }
+            }
+          },
+          "link-unpinned",
+          {
+            "id": "link-unpinned",
+            "parentID": "unpinned-work",
+            "title": "Unpinned",
+            "data": {
+              "tab": {
+                "savedURL": "https://unpinned.example.com/",
+                "savedTitle": "Unpinned"
+              }
+            }
+          },
+          "folder-dev",
+          {
+            "id": "folder-dev",
+            "parentID": "pinned-work",
+            "title": "Development",
+            "data": { "list": {} },
+            "childrenIds": ["link-github", "folder-rust"]
+          },
+          "link-github",
+          {
+            "id": "link-github",
+            "parentID": "folder-dev",
+            "title": null,
+            "data": {
+              "tab": {
+                "savedURL": "https://github.com/",
+                "savedTitle": "GitHub"
+              }
+            }
+          },
+          "folder-rust",
+          {
+            "id": "folder-rust",
+            "parentID": "folder-dev",
+            "title": "Rust",
+            "data": { "list": {} },
+            "childrenIds": ["link-crates", "link-broken", "link-missing"]
+          },
+          "link-crates",
+          {
+            "id": "link-crates",
+            "parentID": "folder-rust",
+            "title": "",
+            "data": {
+              "tab": {
+                "savedURL": "https://crates.io/",
+                "savedTitle": "crates.io: Rust Package Registry"
+              }
+            }
+          },
+          "link-broken",
+          {
+            "id": "link-broken",
+            "parentID": "folder-rust",
+            "childrenIds": []
+          },
+          "space-play",
+          {
+            "id": "space-play",
+            "data": { "itemContainer": { "containerType": { "space": {} } } },
+            "childrenIds": ["pinned-play", "unpinned-play"]
+          },
+          "pinned-play",
+          {
+            "id": "pinned-play",
+            "parentID": "space-play",
+            "data": { "itemContainer": { "containerType": { "pinned": {} } } },
+            "childrenIds": ["link-game"]
+          },
+          "unpinned-play",
+          {
+            "id": "unpinned-play",
+            "parentID": "space-play",
+            "data": { "itemContainer": { "containerType": { "unpinned": {} } } },
+            "childrenIds": []
+          },
+          "link-game",
+          {
+            "id": "link-game",
+            "parentID": "pinned-play",
+            "title": null,
+            "data": {
+              "tab": {
+                "savedURL": "https://game.example.com/play",
+                "savedTitle": ""
+              }
+            }
+          },
+          "favorites-container",
+          {
+            "id": "favorites-container",
+            "parentID": null,
+            "title": null,
+            "data": { "itemContainer": { "containerType": { "topApps": {} } } },
+            "childrenIds": ["fav-github", "fav-news"]
+          },
+          "fav-github",
+          {
+            "id": "fav-github",
+            "parentID": "favorites-container",
+            "title": "GitHub",
+            "data": {
+              "tab": {
+                "savedURL": "https://github.com/",
+                "savedTitle": "GitHub"
+              }
+            }
+          },
+          "fav-news",
+          {
+            "id": "fav-news",
+            "parentID": "favorites-container",
+            "title": null,
+            "data": {
+              "tab": {
+                "savedURL": "https://news.example.com/",
+                "savedTitle": "News"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "global": {
+      "version": 1
+    }
+  }
+}

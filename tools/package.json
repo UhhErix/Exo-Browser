@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "devDependencies": {
+    "canvaskit-wasm": "0.42.0"
+  }
+}

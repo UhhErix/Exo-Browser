@@ -1,0 +1,42 @@
+[package]
+name = "exo-browser"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[[bin]]
+name = "exo-browser"
+path = "src/main.rs"
+
+[build-dependencies]
+embed-resource = "3"
+
+[dependencies]
+exo-url = { path = "../exo-url" }
+libmimalloc-sys = { version = "0.1.49", features = ["extended"] }
+mimalloc = "0.1.52"
+rune = { workspace = true, features = ["a11y-tree", "accessibility", "cpu-boot", "desktop-shell", "full-runtime", "layer-effects", "partial-damage", "png", "retained-paint", "text-edit", "text-full", "text-selection", "uber-shaders", "virtual-list", "wgsl-compiler"] }
+raw-window-handle.workspace = true
+serde.workspace = true
+png = "0.18"
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Globalization", "Win32_System_Time", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp", "Win32_Graphics_Gdi", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging", "Win32_System_LibraryLoader", "Win32_System_Pipes", "Win32_System_Registry", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_System_Memory", "Win32_System_IO"] }
+serde_json.workspace = true
+zeroize.workspace = true
+exo-webview = { path = "../exo-webview" }
+exo-kit = { path = "../exo-kit", default-features = false }
+exo-store = { path = "../exo-store" }
+exo-import = { path = "../exo-import" }
+exo-scripts = { path = "../exo-scripts" }
+exo-shield = { path = "../exo-shield" }
+exo-agent = { path = "../exo-agent" }
+exo-handover = { path = "../exo-handover" }
+sha2.workspace = true
+ureq.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.101", features = ["Win32_Foundation", "Win32_System_Com", "Win32_UI_Shell_Common"] }
+
+[dev-dependencies]
+proptest = "1"
+rune = { workspace = true, features = ["test-support", "headless", "json", "embedded-fonts"] }
+rusqlite.workspace = true

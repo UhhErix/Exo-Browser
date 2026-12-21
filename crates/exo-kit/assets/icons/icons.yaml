@@ -1,0 +1,19 @@
+product: Exo, a native Windows gaming desktop suite (library, store, Discord, music, devices, Exo AI) in the "Stage" look
+personality: [confident, quiet, precise]
+sizes: [16, 20]               # two drawings: the 20 px masters (1.75px stroke) and their own 16 px drawings in 16/ (1.5px stroke, 2px margin, circular corners, 2 decimals)
+dir: .
+avoid: [letters or numbers inside icons (except GIF, which is the concept), brand logos, copying Phosphor/Lucide/SF Symbols drawings, 3D or perspective]
+
+dna:
+  style: outline
+  stroke: 1.75
+  grid: 20
+  padding: 1.5
+  keylines: { circle: 15, square: 14, portrait: [12, 15], landscape: [15, 12] }   # axis-aligned edges sit on whole units (3..17) so they are crisp at 20px
+  corners: { family: circular, radius: { large: 3, small: 2 }, largeThreshold: 8 }   # large 3 = a 2px inner corner, echoing Stage's soft radii
+  caps: round
+  joins: round
+  angles: [0, 45, 90]
+  detail: low
+  minGap: 2                   # v2: 4 units between centrelines keeps ~1.5px gaps at 16px
+  badge: { position: bottom-right, size: 7, gap: 1.5 }

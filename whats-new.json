@@ -1,0 +1,15 @@
+{
+  "version": "0.1.0",
+  "items": [
+    {
+      "icon": "Sparkle",
+      "title": "Exo Browser beta",
+      "detail": "The first beta: side tabs, split view, reading mode, a blocker and one-click import from the browser you used before."
+    },
+    {
+      "icon": "Download",
+      "title": "Updates on their own",
+      "detail": "A new version downloads quietly and installs when you close Exo Browser, or now from the menu."
+    }
+  ]
+}

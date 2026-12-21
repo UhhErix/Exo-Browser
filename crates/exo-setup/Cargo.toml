@@ -1,0 +1,29 @@
+[package]
+name = "exo-setup"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Exo's setup window: install, update and uninstall, the same for every Exo app"
+
+[lib]
+name = "exo_setup"
+path = "src/lib.rs"
+
+[dependencies]
+exo-handover = { version = "=0.1.0", path = "../exo-handover", features = ["picture"] }
+exo-kit = { version = "=0.1.0", path = "../exo-kit", default-features = false }
+# Screen readers read Setup too; nothing else beyond what exo-kit draws with.
+rune = { workspace = true, features = ["accessibility"] }
+
+[dev-dependencies]
+rune = { workspace = true, features = ["test-support"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.101", features = [
+    "Wdk_System_SystemServices",
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_SystemInformation",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }

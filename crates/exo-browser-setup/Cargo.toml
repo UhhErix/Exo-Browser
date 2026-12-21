@@ -1,0 +1,19 @@
+[package]
+name = "exo-browser-setup"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Exo Browser Setup (ExoSetup.exe): Exo's setup window for Exo Browser"
+
+[[bin]]
+name = "exo-browser-setup"
+path = "src/main.rs"
+
+[build-dependencies]
+embed-resource = "3"
+
+[dependencies]
+exo-kit = { path = "../exo-kit" }
+exo-setup = { path = "../exo-setup" }
+rune.workspace = true

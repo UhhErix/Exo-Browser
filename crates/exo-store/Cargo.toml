@@ -1,0 +1,15 @@
+[package]
+name = "exo-store"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+exo-url = { path = "../exo-url" }
+serde.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+exo-import = { path = "../exo-import" }
+
+[dev-dependencies]
+proptest = "1"
