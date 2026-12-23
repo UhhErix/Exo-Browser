@@ -1,4 +1,4 @@
-# Exo Browser Beta 0.1.0
+# Exo Browser
 
 <img src="docs/media/logo.png" alt="Exo Browser icon" width="96" align="right">
 
@@ -6,7 +6,7 @@ Exo Browser is a native Windows 11 browser with tabs in a side column. Rune draw
 WebView2 renders pages, and the interface is pure AMOLED black (`#000000`) with white type and
 thin borders.
 
-**Download:** [getexo.app/download/browser](https://getexo.app/download/browser) ·
+**Not out yet.** The installer will be at [getexo.app/download](https://getexo.app/download) ·
 **Website:** [getexo.app](https://getexo.app) ·
 **Discord:** [discord.gg/44mXWhaHP4](https://discord.gg/44mXWhaHP4)
 
