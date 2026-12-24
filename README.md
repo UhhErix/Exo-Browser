@@ -7,6 +7,10 @@
   · <a href="https://discord.gg/44mXWhaHP4">Join the Discord</a>
 </p>
 
+![Two example pages side by side in Exo Browser, with the tabs in a column on the left](docs/media/split.jpg)
+
+![The same pages in Quiet mode, filling the window](docs/media/quiet.jpg)
+
 ## What it does
 
 - **Three layouts.** Put your tabs in a column beside the page or in a row above it. Or pick Full page, with one bar over the page.
